@@ -198,11 +198,17 @@
                     <li><a href="#bantuan" class="nav-link flex items-center p-3 rounded-lg hover:bg-[var(--color-primary-start)] hover:text-white transition-colors"><i class="fas fa-question-circle w-6 mr-3"></i>Bantuan</a></li>
                 </ul>
             </nav>
-            <div class="p-4 border-t border-gray-200 dark:border-gray-700">
-                 <a href="#" id="logout-btn" class="flex items-center justify-center p-3 rounded-lg bg-red-500 text-white hover:bg-red-600 transition-colors"><i class="fas fa-sign-out-alt w-6 mr-3"></i>Logout</a>
+            
+            <div class="p-4 space-y-2 border-t border-gray-200 dark:border-gray-700">
+                <a href="#" id="premium-link" target="_blank" class="flex items-center justify-center p-3 rounded-lg bg-gradient-to-r from-amber-400 to-yellow-500 text-white font-bold hover:opacity-90 transition-all shadow-lg">
+                    <i class="fas fa-star w-6 mr-3"></i>Upgrade Premium
+                </a>
+                <a href="#" id="logout-btn" class="flex items-center justify-center p-3 rounded-lg bg-red-500 text-white hover:bg-red-600 transition-colors">
+                    <i class="fas fa-sign-out-alt w-6 mr-3"></i>Logout
+                </a>
             </div>
-        </aside>
-
+            </aside>
+			
         <div id="main-wrapper" class="flex flex-col flex-1 lg:ml-64">
             <header class="shadow-md p-4 flex justify-between items-center sticky top-0 z-30 no-print">
     <div class="flex items-center">
@@ -569,6 +575,10 @@ window.onload = () => {
     const CURRENT_APP_VERSION = "1.2.0"; // Versi aplikasi saat ini
     let sikBumdesData;
     let labaRugiChart;
+
+    // VVVV--- LETAKKAN KODE ANDA TEPAT DI SINI---VVVV
+    const PREMIUM_UPGRADE_URL = "https://sociabuzz.com/sinarjayadigitalsolusi/p/aplikasi-sik-bumdes-pro-versi-web";
+    // ^^^^--- UBAH LINK DI DALAM TANDA KUTIP INI ---^^^^
 
     function startMainApp() {
         sikBumdesData = JSON.parse(localStorage.getItem('sikBumdesData'));
@@ -2867,6 +2877,8 @@ function showContentModal(title, contentHtml) {
     // --- EVENT LISTENERS & APP START ---
     // ===================================================================================
     function addEventListeners() {
+	// Menambahkan link ke tombol premium
+        el('#premium-link').href = PREMIUM_UPGRADE_URL;
 	// --- Logika untuk menampilkan Modal Panduan Akuntansi ---
     const btnShowGuide = el('#btn-show-jurnal-guide');
     if (btnShowGuide) {
